@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "kin_desk"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

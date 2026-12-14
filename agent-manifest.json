@@ -1,0 +1,80 @@
+{
+  "brand": "Kin Desk",
+  "networks": [
+    {
+      "name": "kin_desk",
+      "front_man": "case_desk",
+      "hocon": "./kin_desk.network.json",
+      "description": "Reads this page's case for one parent: the pharmacy's published record, what the page's own checks found, the week ahead and the questions for the clinic.",
+      "tags": [
+        "agentified-website",
+        "kin-desk"
+      ],
+      "sample_queries": [
+        "What is on the record and what runs out first?",
+        "Add a reminder to collect the Telma 40 on 30 December.",
+        "Ask the pharmacy whether Shelcal 500 is back in stock.",
+        "Change her blood pressure medicine to a stronger dose"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls the pharmacy counter in allowed_peers, once the visitor agrees on the consent card. Nothing else is contacted."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kin_desk",
+    "front_man": "case_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#17513d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kin_desk",
+        "front_man": "case_desk",
+        "aliases": [
+          "kin_desk",
+          "case_desk"
+        ],
+        "url": "kin_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_case",
+      "add_to_week_plan",
+      "add_doctor_question"
+    ]
+  }
+}

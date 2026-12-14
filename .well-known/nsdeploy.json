@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "kin_desk",
+      "front_man": "case_desk",
+      "aliases": [
+        "kin_desk",
+        "case_desk"
+      ],
+      "url": "kin_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

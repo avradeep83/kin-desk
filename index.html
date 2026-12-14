@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kin Desk · one page for your parent's care</title>
+<meta name="description" content="Kin Desk asks each provider's own agentic website what it knows, after you allow each one, and puts your parent's week on one page.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <p class="brand">Kin&nbsp;Desk</p>
+    <p class="badge">Demo · fictional case · no AI key needed</p>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>One page for your parent's care, across every counter that holds a piece of it.</h1>
+    <p class="lede">The chemist has the prescriptions. The lab has the reports. The clinic has the appointment. The insurer has the cover. Nobody has all four. Kin Desk asks each one's own agentic website, after you allow each one, and checks the answers in code.</p>
+  </div>
+</section>
+
+<main class="wrap grid">
+  <div class="main">
+
+    <section class="card" aria-labelledby="providers-heading">
+      <h2 id="providers-heading">Who holds a piece of this case</h2>
+      <ul class="providers">
+        <li class="provider connected">
+          <p class="pname">Ballygunge Pharmacy</p>
+          <p class="pstate" id="pharmacy-state">Not read yet</p>
+          <p class="pwhat">Publishes its prescription record through an action bridge. <a id="pharmacy-link" href="#" target="_blank" rel="noopener">Open its site</a></p>
+          <button id="read-pharmacy" class="primary">Read the pharmacy's record</button>
+        </li>
+        <li class="provider">
+          <p class="pname">Salt Lake Diagnostics</p>
+          <p class="pstate">Not connected yet</p>
+          <p class="pwhat">Report status and last values, from its own agentic site on its own origin.</p>
+        </li>
+        <li class="provider">
+          <p class="pname">Dr Banerjee's clinic</p>
+          <p class="pstate">Not connected yet</p>
+          <p class="pwhat">The Thursday appointment, and what to bring to it.</p>
+        </li>
+        <li class="provider">
+          <p class="pname">Northwind Health (TPA)</p>
+          <p class="pstate">Not connected yet</p>
+          <p class="pwhat">Whether the physiotherapy is covered, and the claim status.</p>
+        </li>
+      </ul>
+      <p class="status" id="status" role="status">Read the pharmacy's record to start. Nothing is sent until you allow it.</p>
+    </section>
+
+    <section class="card" aria-labelledby="checks-heading">
+      <div class="cardhead">
+        <h2 id="checks-heading">What the record says, checked in code</h2>
+        <p class="asof">Record as of <span id="asof">not read yet</span></p>
+      </div>
+      <div id="checks" class="checks"></div>
+    </section>
+
+    <section class="card" aria-labelledby="plan-heading">
+      <h2 id="plan-heading">The week ahead</h2>
+      <ul id="plan" class="plan"></ul>
+      <form id="plan-add" class="addrow">
+        <label class="sr" for="plan-title">What to add</label>
+        <input id="plan-title" placeholder="Add something to the week" maxlength="80">
+        <label class="sr" for="plan-date">Date</label>
+        <input id="plan-date" type="date" value="2026-12-17">
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="questions-heading">
+      <h2 id="questions-heading">What to ask the doctor on <span id="case-visit">17 Dec 2026</span></h2>
+      <ul id="questions" class="questions"></ul>
+      <form id="question-add" class="addrow">
+        <label class="sr" for="question-text">Another question</label>
+        <input id="question-text" placeholder="Add a question of your own" maxlength="160">
+        <button type="submit">Add</button>
+      </form>
+    </section>
+  </div>
+
+  <aside class="aside">
+    <section class="card" aria-labelledby="case-heading">
+      <h2 id="case-heading">The case</h2>
+      <p class="patient"><strong id="case-name">Meera Roy</strong><span id="case-line" class="sub">71 · Kolkata</span></p>
+      <dl class="facts">
+        <dt>Phone</dt><dd id="case-phone">+91 98300 00021</dd>
+        <dt>Conditions</dt><dd id="case-conditions">Type 2 diabetes, hypertension, osteoarthritis (both knees)</dd>
+        <dt>Case reference</dt><dd><code id="case-ref">KD-7F3A</code></dd>
+      </dl>
+      <p class="note">Everything in this card stays in this browser tab. Only the case reference ever leaves it.</p>
+      <details class="intake">
+        <summary>Edit the case</summary>
+        <form id="intake">
+          <label for="in-name">Name</label>
+          <input id="in-name" value="Meera Roy" autocomplete="off">
+          <label for="in-age">Age</label>
+          <input id="in-age" type="number" min="1" max="120" value="71">
+          <label for="in-city">City</label>
+          <input id="in-city" value="Kolkata" autocomplete="off">
+          <label for="in-phone">Phone</label>
+          <input id="in-phone" value="+91 98300 00021" autocomplete="off">
+          <label for="in-conditions">Conditions</label>
+          <textarea id="in-conditions" rows="2">Type 2 diabetes, hypertension, osteoarthritis (both knees)</textarea>
+          <label for="in-visit">Next clinic visit</label>
+          <input id="in-visit" type="date" value="2026-12-17">
+          <button type="submit">Save in this tab</button>
+        </form>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="left-heading">
+      <h2 id="left-heading">What left the browser</h2>
+      <table class="left">
+        <thead><tr><th>Time</th><th>Where to</th><th>What was sent</th></tr></thead>
+        <tbody id="contacts"></tbody>
+      </table>
+      <p class="note">The assistant, when you give it a key, also sends the case reference, the medicine list, the findings and the dates to your model provider. It never sends the name, phone, age, city or conditions.</p>
+    </section>
+
+    <section class="card" aria-labelledby="receipts-heading">
+      <h2 id="receipts-heading">Receipt log</h2>
+      <ol id="receipts" class="receipts"></ol>
+      <button id="verify-chain" class="quiet">Verify the chain</button>
+      <p class="note" id="chain-status">Each receipt is hashed with the one before it.</p>
+    </section>
+  </aside>
+</main>
+
+<section class="assistant wrap" id="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask Kin Desk</h2>
+  <p>Ask what is on the record, what runs out first, or what to raise on Thursday. The assistant reads this page's state; it cannot read the pharmacy itself.</p>
+  <p class="assistant-note">The assistant needs your own AI provider key, added in the settings below. The checks, the week plan and the receipts above work without one. Your messages and this page's data go to the provider you choose.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. Everything above still works.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+<footer class="wrap foot">
+  <p>Fictional demo case: no real patient, pharmacy, lab, clinic or insurer. Kin Desk is a project for the Open Agentic Web Challenge, built to the MVP Profile 0.3 specification.</p>
+</footer>
+
+<dialog id="consent" class="consent" aria-labelledby="consent-heading">
+  <h2 id="consent-heading">Contact <span id="consent-label">Ballygunge Pharmacy counter</span>?</h2>
+  <p>Kin Desk wants to read a published record from another website. Nothing has been sent yet.</p>
+  <dl>
+    <dt>Origin</dt><dd id="consent-origin">http://localhost:8081</dd>
+    <dt>Purpose</dt><dd id="consent-purpose">Read this counter's published prescription record.</dd>
+    <dt>What is sent</dt><dd id="consent-fields">The case reference only.</dd>
+  </dl>
+  <p class="note">The counter's own code runs on its own site and answers with its record. Your AI key, if you added one, is never sent to it.</p>
+  <div class="buttons">
+    <button id="consent-skip" class="quiet">Don't contact it</button>
+    <button id="consent-allow" class="primary">Allow this read</button>
+  </div>
+</dialog>
+</body>
+</html>
