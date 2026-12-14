@@ -3,7 +3,7 @@
   "networks": [
     {
       "name": "kin_desk",
-      "front_man": "case_desk",
+      "front_man": "kin_desk",
       "hocon": "./kin_desk.network.json",
       "description": "Reads this page's case for one parent: the pharmacy's published record, what the page's own checks found, the week ahead and the questions for the clinic.",
       "tags": [
@@ -34,7 +34,7 @@
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
     "network": "kin_desk",
-    "front_man": "case_desk",
+    "front_man": "kin_desk",
     "available": false,
     "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
@@ -46,10 +46,9 @@
     "exports": [
       {
         "network": "kin_desk",
-        "front_man": "case_desk",
+        "front_man": "kin_desk",
         "aliases": [
-          "kin_desk",
-          "case_desk"
+          "kin_desk"
         ],
         "url": "kin_desk"
       }

@@ -3,10 +3,9 @@
   "exports": [
     {
       "network": "kin_desk",
-      "front_man": "case_desk",
+      "front_man": "kin_desk",
       "aliases": [
-        "kin_desk",
-        "case_desk"
+        "kin_desk"
       ],
       "url": "kin_desk"
     }

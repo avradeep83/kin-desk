@@ -43,6 +43,21 @@ text in `index.html`, `kin_desk.hocon`, `kin_desk.network.json`, and `allowed_pe
 `agent-manifest.json`. The pharmacy's own bridge must list this site's origin too, which is
 its `tools/set-origin.mjs`.
 
+## The agents
+
+`kin_desk` answers the visitor and reads the page itself. Three specialists own one job
+each, so no agent holds an action it does not need:
+
+| Agent | What it owns | Tools it may call |
+| --- | --- | --- |
+| `kin_desk` | the visitor's questions about the record, the checks, the week and the questions list | `website_get_case`, and the three specialists |
+| `pharmacy_record` | the pharmacy's published record, and the counter's own network when the page's copy cannot answer | `website_get_case`, `pharmacy_counter` |
+| `clinic_brief` | the questions for the visit | `website_get_case`, `website_add_doctor_question` |
+| `week_planner` | the week in order, and adding an item to it | `website_get_case`, `website_add_to_week_plan` |
+
+Each specialist reads the page's state before it acts, and writes only what the visitor asked
+for. The visitor's consent card still guards the pharmacy read: no agent can send it.
+
 ## Deploy
 
 Its own Vercel project, so it gets its own origin. `vercel.json` carries the headers the

@@ -106,8 +106,27 @@ if (peer && manifest && !(manifest.allowed_peers || []).includes(peer)) {
 const networkName = manifest?.networks?.[0]?.name;
 const publishedNetwork = networkName ? read(`${networkName}.network.json`) : null;
 const frontAgent = publishedNetwork?.tools?.find((tool) => tool.name === manifest?.networks?.[0]?.front_man);
-if (peer && frontAgent && !(frontAgent.tools || []).includes(`${peer}/pharmacy_counter`)) {
-  problems.push(`the front agent does not list ${peer}/pharmacy_counter as a tool.`);
+const partnerUrl = peer ? `${peer}/pharmacy_counter` : null;
+const partnerAgents = partnerUrl
+  ? (publishedNetwork?.tools || []).filter((tool) => (tool.tools || []).includes(partnerUrl))
+  : [];
+if (partnerUrl && publishedNetwork && partnerAgents.length === 0) {
+  problems.push(`no agent lists ${partnerUrl} as a tool.`);
+}
+if (partnerUrl && frontAgent && partnerAgents.length) {
+  const frontListsPartner = (frontAgent.tools || []).includes(partnerUrl);
+  const frontReachesPartner = (frontAgent.tools || []).some((name) => partnerAgents.some((agent) => agent.name === name));
+  if (!frontListsPartner && !frontReachesPartner) {
+    problems.push(`the front agent can reach neither ${partnerUrl} nor an agent that calls it.`);
+  }
+}
+const agentNames = new Set((publishedNetwork?.tools || []).map((tool) => tool.name));
+if (frontAgent) {
+  for (const name of frontAgent.tools || []) {
+    if (!name.startsWith("website_") && !name.includes("://") && !agentNames.has(name)) {
+      problems.push(`the front agent lists ${name}, which is not an agent in this network.`);
+    }
+  }
 }
 if (peer && publishedNetwork && !Object.hasOwn(publishedNetwork.link_labels || {}, `${peer}/pharmacy_counter`)) {
   problems.push(`link_labels has no entry for ${peer}/pharmacy_counter, so the consent card would have no name.`);
@@ -118,7 +137,8 @@ if (peer && shownOrigin && shownOrigin !== peer) {
   problems.push(`the consent card default origin (${shownOrigin}) does not match the peer origin (${peer}).`);
 }
 if (peer && frontAgent && publishedNetwork?.link_labels?.[`${peer}/pharmacy_counter`]) {
-  ok.push(`partner wiring agrees on ${peer}/pharmacy_counter`);
+  const callers = partnerAgents.map((agent) => agent.name).join(", ");
+  ok.push(`partner wiring agrees on ${peer}/pharmacy_counter${callers ? ` (called by ${callers})` : ""}`);
 }
 
 if (problems.length) {
