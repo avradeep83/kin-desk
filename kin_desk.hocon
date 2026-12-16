@@ -27,7 +27,7 @@
     },
 
     "link_labels": {
-        "https://avradeep83.github.io/pharmacy-counter/pharmacy_counter": "Ballygunge Pharmacy counter"
+        "https://avradeep-labs.github.io/pharmacy-counter/pharmacy_counter": "Ballygunge Pharmacy counter"
     },
 
     "commondefs": {
@@ -153,7 +153,7 @@ How to work:
 """,
             "tools": [
                 "website_get_case",
-                "https://avradeep83.github.io/pharmacy-counter/pharmacy_counter"
+                "https://avradeep-labs.github.io/pharmacy-counter/pharmacy_counter"
             ]
         },
         {

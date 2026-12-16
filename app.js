@@ -9,7 +9,7 @@ import { runChecks, buildWeekPlan, buildQuestions, receiptHash, human } from "./
 // file and the manifest, before hosting.
 export const PHARMACY = {
   label: "Ballygunge Pharmacy counter",
-  origin: "https://avradeep83.github.io/pharmacy-counter",
+  origin: "https://avradeep-labs.github.io/pharmacy-counter",
   recordAction: "get_prescription_status",
 };
 

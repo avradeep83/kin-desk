@@ -24,7 +24,7 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://avradeep83.github.io/pharmacy-counter"
+    "https://avradeep-labs.github.io/pharmacy-counter"
   ],
   "peer_policy": {
     "mode": "closed",

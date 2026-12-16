@@ -16,7 +16,7 @@
     "version": 1
   },
   "link_labels": {
-    "https://avradeep83.github.io/pharmacy-counter/pharmacy_counter": "Ballygunge Pharmacy counter"
+    "https://avradeep-labs.github.io/pharmacy-counter/pharmacy_counter": "Ballygunge Pharmacy counter"
   },
   "commondefs": {
     "replacement_strings": {
@@ -72,7 +72,7 @@
       "instructions": "\nYou read one parent's pharmacy record for the {site_name} assistant. Your answer goes to\nthat assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- Call website_get_case first. It gives the medicines with their strengths, directions,\n  prescriber, last fill, days of supply, next refill and stock flag, the lab tests on file,\n  and the findings the page's own code produced.\n- Answer from that result when it holds the fact. Quote the record's own words for a\n  medicine, a direction and a date, and say which part of the record it came from.\n- Call pharmacy_counter, which is the Ballygunge Pharmacy counter's own network, only when\n  the page's copy cannot answer, such as whether a medicine is in stock today or a refill\n  the record does not date. Give it the case reference and one short question, and call it\n  at most once per request.\n- If the page has not read the record yet, say so in your answer so the assistant can tell\n  the visitor to allow the read. Do not offer to fetch it yourself.\n- Return the facts and any missing detail as short plain text. Do not ask the visitor\n  questions yourself.\n{partner_rules}\n",
       "tools": [
         "website_get_case",
-        "https://avradeep83.github.io/pharmacy-counter/pharmacy_counter"
+        "https://avradeep-labs.github.io/pharmacy-counter/pharmacy_counter"
       ]
     },
     {
