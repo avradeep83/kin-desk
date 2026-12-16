@@ -68,6 +68,13 @@ export class LlmClient {
   // onContentDelta: (text) => void  — streamed natural-language tokens
   async chat({ model, messages, tools, origin, parentSpan, onContentDelta, signal }) {
     model = normalizeModelName(model);
+    // Google's OpenAI-compatible endpoint takes the bare model name, and its /models
+    // list names every entry "models/<name>". A saved setup that keeps that prefix
+    // (or a model typed from the list) is refused there as an unknown model, so strip
+    // it for that host only and leave every other provider's model string alone.
+    if (hostOf(this.baseUrl) === "generativelanguage.googleapis.com") {
+      model = model.replace(/^models\//, "");
+    }
     // A real (non-mock) router with no API key: refuse rather than forward the
     // placeholder "demo" to a live provider (which returns a confusing 401). This
     // happens e.g. when a shared/reloaded URL keeps the proxy router but no saved
