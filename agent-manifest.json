@@ -24,7 +24,7 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://localhost:8081"
+    "https://avradeep83.github.io/pharmacy-counter"
   ],
   "peer_policy": {
     "mode": "closed",
